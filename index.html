@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIchat - HugooatTeam</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101116;color:#fff;font-family:Arial,sans-serif}
+header{height:65px;background:#191a22;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #30313b}
+.logo{font-size:23px;font-weight:bold;color:#a78bfa}
+button{border:0;border-radius:10px;padding:12px 15px;background:#7656e8;color:white;font-weight:bold;cursor:pointer}
+nav{display:flex;gap:8px;padding:12px;background:#191a22;overflow-x:auto}
+nav button{white-space:nowrap;background:#292a35}
+nav button.active{background:#7656e8}
+main{max-width:850px;margin:auto;padding:20px}
+.page{display:none}
+.page.active{display:block}
+h1{font-size:27px}
+.subtitle{color:#aaa;line-height:1.5}
+.panel{background:#1b1c25;border:1px solid #333440;padding:18px;border-radius:16px;margin:15px 0}
+textarea,input,select{width:100%;padding:14px;background:#111219;border:1px solid #414250;color:white;border-radius:10px;margin:10px 0;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.secondary{background:#30313d}
+#messages{display:flex;flex-direction:column;gap:12px;margin:20px 0}
+.message{padding:14px;border-radius:13px;background:#282936;max-width:90%;line-height:1.5}
+.user{align-self:flex-end;background:#6046c9}
+.assistant{align-self:flex-start}
+.preview{width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-top:12px}
+#status{color:#b9a7ff;margin-top:12px}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
+@media(min-width:650px){main{padding:30px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ AIchat</div>
+<button onclick="newChat()">+ Nouveau</button>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('chat',this)">Discussion</button>
+<button onclick="showPage('studio',this)">✦ AIchat Studio</button>
+<button onclick="showPage('about',this)">À propos</button>
+</nav>
+
+<main>
+<section id="chat" class="page active">
+<h1>Bonjour 👋</h1>
+<p class="subtitle">Bienvenue sur AIchat, ton assistant intelligent.</p>
+<div id="messages">
+<div class="message assistant">Bonjour ! Que souhaites-tu faire aujourd'hui ?</div>
+</div>
+<div class="panel">
+<textarea id="prompt" placeholder="Écris ton message..."></textarea>
+<div class="actions">
+<button onclick="sendMessage()">Envoyer ↗</button>
+<button class="secondary" onclick="newChat()">Effacer</button>
+</div>
+</div>
+</section>
+
+<section id="studio" class="page">
+<h1>✦ AIchat Studio</h1>
+<p class="subtitle">Crée et transforme tes images et tes vidéos avec l'intelligence artificielle.</p>
+
+<div class="panel">
+<h3>🎨 Type de création</h3>
+<select id="mode">
+<option value="image">Créer une image</option>
+<option value="video">Créer une vidéo</option>
+<option value="image-edit">Transformer une image</option>
+<option value="video-edit">Transformer une vidéo</option>
+</select>
+
+<h3>📁 Ton fichier</h3>
+<input type="file" id="media" accept="image/*,video/*">
+<div id="filePreview"></div>
+
+<h3>✨ Décris le résultat souhaité</h3>
+<textarea id="studioPrompt" placeholder="Exemple : transforme cette image en dessin animé..."></textarea>
+
+<div class="actions">
+<button onclick="generate()">Générer ✦</button>
+<button class="secondary" onclick="clearStudio()">Réinitialiser</button>
+</div>
+<p id="status"></p>
+</div>
+
+<div class="panel">
+<h3>Mes créations</h3>
+<p class="subtitle" id="history">Tes créations apparaîtront ici.</p>
+</div>
+</section>
+
+<section id="about" class="page">
+<h1>À propos</h1>
+<div class="panel">
+<h2>AIchat</h2>
+<p class="subtitle">Un projet développé par HugooatTeam.</p>
+<p>Notre objectif : construire un assistant intelligent capable de discuter, créer, analyser et aider.</p>
+<p>Version 1.0</p>
+</div>
+</section>
+</main>
+
+<footer>AIchat © 2026 — HugooatTeam</footer>
+
+<script>
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+
+function sendMessage(){
+const input=document.getElementById('prompt');
+const value=input.value.trim();
+if(!value)return;
+const messages=document.getElementById('messages');
+const user=document.createElement('div');
+user.className='message user';
+user.textContent=value;
+messages.appendChild(user);
+input.value='';
+const reply=document.createElement('div');
+reply.className='message assistant';
+reply.textContent="Je suis actuellement en version prototype. Mon moteur d'intelligence artificielle sera connecté dans une prochaine étape.";
+messages.appendChild(reply);
+}
+
+function newChat(){
+document.getElementById('messages').innerHTML='<div class="message assistant">Nouvelle conversation ! Comment puis-je t’aider ?</div>';
+}
+
+document.getElementById('media').addEventListener('change',function(){
+const file=this.files[0];
+const preview=document.getElementById('filePreview');
+preview.innerHTML='';
+if(!file)return;
+const url=URL.createObjectURL(file);
+const element=document.createElement(file.type.startsWith('video/')?'video':'img');
+element.src=url;
+element.className='preview';
+if(element.tagName==='VIDEO')element.controls=true;
+preview.appendChild(element);
+});
+
+function generate(){
+const file=document.getElementById('media').files[0];
+const prompt=document.getElementById('studioPrompt').value.trim();
+const status=document.getElementById('status');
+if(!prompt){
+status.textContent="Décris d'abord ce que tu souhaites créer.";
+return;
+}
+status.textContent="Le Studio est prêt, mais le moteur de génération IA doit encore être connecté.";
+}
+
+function clearStudio(){
+document.getElementById('media').value='';
+document.getElementById('studioPrompt').value='';
+document.getElementById('filePreview').innerHTML='';
+document.getElementById('status').textContent='';
+}
+</script>
+</body>
+</html>
