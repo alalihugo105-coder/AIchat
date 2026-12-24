@@ -84,7 +84,7 @@ async function generateImage(){
    throw new Error("Aucune image reçue du serveur.");
   }
 
-  result.src="data:image/png;base64,"+data.image;
+  result.src="data:image/jpeg;charset=utf-8;base64,"+data.image;
   result.style.display="block";
   status.textContent="Image générée avec succès !";
 
