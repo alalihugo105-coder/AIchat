@@ -7,214 +7,94 @@
 <title>AIchat Studio</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f7f7f8;color:#202123}
-.app{display:flex;min-height:100vh}
-aside{width:230px;background:white;border-right:1px solid #e5e5e5;padding:22px;flex-shrink:0}
-.logo{font-size:25px;font-weight:bold;margin-bottom:35px}
-nav button{display:block;width:100%;padding:14px;border:0;background:white;text-align:left;border-radius:10px;font-size:15px;margin-bottom:7px;cursor:pointer}
-nav button.active,nav button:hover{background:#eee}
-main{flex:1;padding:30px;min-width:0}
-.page{display:none;max-width:950px;margin:auto}
-.page.active{display:block}
-h1{font-size:30px;margin-top:5px}
-.subtitle{color:#777}
-.panel{background:white;border:1px solid #e5e5e5;border-radius:16px;padding:22px;margin-top:20px}
-.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.mode{padding:16px 8px;border:1px solid #ddd;border-radius:12px;background:white;cursor:pointer;font-size:14px}
-.mode.active{border:2px solid #222;background:#f5f5f5}
-textarea{width:100%;min-height:130px;padding:15px;border:1px solid #ddd;border-radius:12px;font:15px Arial;resize:vertical}
-input,select{padding:12px;border:1px solid #ddd;border-radius:9px;background:white}
-button.primary{background:#171717;color:white;border:0;border-radius:10px;padding:14px 22px;cursor:pointer;font-size:15px}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f7f8;color:#202124}
+header{padding:18px 22px;background:white;border-bottom:1px solid #eee;font-size:22px;font-weight:bold}
+main{max-width:850px;margin:35px auto;padding:20px}
+h1{font-size:30px}
+p{color:#666;line-height:1.5}
+.panel{background:white;border:1px solid #e8e8e8;border-radius:18px;padding:22px;margin-top:22px}
+label{display:block;font-weight:bold;margin:18px 0 9px}
+textarea{width:100%;min-height:130px;border:1px solid #ddd;border-radius:12px;padding:14px;font:16px Arial;resize:vertical}
+select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;background:white;font-size:15px}
+button{border:0;border-radius:12px;background:#171717;color:white;padding:15px 22px;font-size:16px;font-weight:bold;cursor:pointer;width:100%;margin-top:20px}
 button:disabled{opacity:.5}
-.upload{border:2px dashed #ccc;border-radius:12px;padding:25px;text-align:center;margin:15px 0;color:#777}
-.preview{max-width:100%;max-height:280px;border-radius:12px;display:none;margin:15px auto}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1}
-.notice{background:#f1f1f1;padding:14px;border-radius:10px;color:#555;font-size:14px;line-height:1.5;margin-top:15px}
-.history-item{padding:13px;border-bottom:1px solid #eee}
-#messages{height:350px;overflow:auto;background:#fafafa;border-radius:12px;padding:15px;margin-bottom:15px}
-.message{padding:12px;margin:8px 0;border-radius:12px;background:#eee;white-space:pre-wrap}
-.message.user{background:#e5e5e5;margin-left:35px}
-@media(max-width:650px){
-.app{display:block}
-aside{width:100%;border-right:0;border-bottom:1px solid #ddd;padding:12px}
-.logo{margin:5px 0 12px}
-nav{display:flex;overflow:auto;gap:5px}
-nav button{white-space:nowrap;width:auto;margin:0;padding:11px}
-main{padding:18px}
-.modes{grid-template-columns:repeat(2,1fr)}
-}
+#status{margin-top:16px;color:#555}
+#result{width:100%;border-radius:14px;margin-top:20px;display:none}
+footer{text-align:center;color:#999;font-size:12px;margin:30px}
 </style>
 </head>
 <body>
-<div class="app">
-<aside>
-<div class="logo">✦ AIchat</div>
-<nav>
-<button class="active" onclick="showPage('home',this)">⌂ Accueil</button>
-<button onclick="showPage('chat',this)">▤ Discussion</button>
-<button onclick="showPage('studio',this)">✧ AIchat Studio</button>
-<button onclick="showPage('library',this)">▣ Bibliothèque</button>
-<button onclick="showPage('settings',this)">⚙ Paramètres</button>
-</nav>
-</aside>
+<header>✦ AIchat Studio</header>
 <main>
+<h1>Crée avec l'intelligence artificielle</h1>
+<p>Décris ton idée et laisse AIchat créer ton image.</p>
 
-<section id="home" class="page active">
-<h1>Bienvenue sur AIchat</h1>
-<p class="subtitle">Ton espace d'intelligence artificielle.</p>
 <div class="panel">
-<h2>Que veux-tu créer aujourd'hui ?</h2>
-<p>Crée des images et des vidéos à partir de tes idées.</p>
-<button class="primary" onclick="showPage('studio',document.querySelectorAll('nav button')[2])">Ouvrir AIchat Studio</button>
-</div>
-<div class="panel">
-<h2>Discussion</h2>
-<p>Discute avec ton assistant AIchat.</p>
-<button class="primary" onclick="showPage('chat',document.querySelectorAll('nav button')[1])">Nouvelle discussion</button>
-</div>
-</section>
-
-<section id="chat" class="page">
-<h1>Discussion</h1>
-<p class="subtitle">Discute avec AIchat.</p>
-<div class="panel">
-<div id="messages"></div>
-<div class="row">
-<input id="chatInput" placeholder="Écris ton message..." onkeydown="if(event.key==='Enter')sendMessage()">
-<button class="primary" onclick="sendMessage()">Envoyer</button>
-</div>
-</div>
-</section>
-
-<section id="studio" class="page">
-<h1>AIchat Studio ✦</h1>
-<p class="subtitle">Transforme tes idées en créations.</p>
-<div class="panel">
-<h2>Que souhaites-tu créer ?</h2>
-<div class="modes">
-<button class="mode active" onclick="setMode('text-image',this)">Texte → Image</button>
-<button class="mode" onclick="setMode('image-image',this)">Image → Image</button>
-<button class="mode" onclick="setMode('text-video',this)">Texte → Vidéo</button>
-<button class="mode" onclick="setMode('image-video',this)">Image → Vidéo</button>
-</div>
-<h3>Ton prompt</h3>
-<textarea id="prompt" placeholder="Décris précisément ce que tu souhaites créer..."></textarea>
-<div class="upload">
-<label for="file">＋ Importer une image</label>
-<input id="file" type="file" accept="image/*" onchange="previewFile(event)" style="display:block;margin:15px auto">
-<img id="preview" class="preview">
-</div>
-<div class="row">
-<div>
-<label>Format</label><br>
-<select id="format">
-<option value="16:9">Paysage 16:9</option>
-<option value="1:1">Carré 1:1</option>
-<option value="9:16">Portrait 9:16</option>
+<label for="mode">Mode de création</label>
+<select id="mode">
+<option value="image">Texte → Image</option>
+<option disabled>Image → Image (bientôt)</option>
+<option disabled>Texte → Vidéo (bientôt)</option>
+<option disabled>Image → Vidéo (bientôt)</option>
 </select>
-</div>
-<div>
-<label>Qualité souhaitée</label><br>
-<select id="quality">
-<option>Standard</option>
-<option>Haute qualité</option>
-</select>
-</div>
-</div>
-<div style="margin-top:20px">
-<button class="primary" onclick="generate()">✦ Générer</button>
-</div>
-<div class="notice" id="status">
-Le Studio est prêt. Les moteurs de génération doivent encore être connectés pour créer de vrais médias.
-</div>
-</div>
-</section>
 
-<section id="library" class="page">
-<h1>Bibliothèque</h1>
-<p class="subtitle">Retrouve tes créations.</p>
-<div class="panel" id="history">Aucune création pour le moment.</div>
-</section>
+<label for="prompt">Décris l'image que tu souhaites créer</label>
+<textarea id="prompt" placeholder="Exemple : Une ville futuriste la nuit, avec des lumières bleues et des voitures volantes..."></textarea>
 
-<section id="settings" class="page">
-<h1>Paramètres</h1>
-<div class="panel">
-<h2>AIchat</h2>
-<p>Version 4.0</p>
-<p>Développé par HugooatTeam.</p>
+<button id="generate" onclick="generateImage()">Générer mon image</button>
+<div id="status"></div>
+<img id="result" alt="Image générée">
 </div>
-</section>
-
+<footer>AIchat Studio · HugooatTeam</footer>
 </main>
-</div>
-<script>
-let mode='text-image';
-let history=JSON.parse(localStorage.getItem('aichat-history')||'[]');
 
-function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(button)button.classList.add('active');
- if(id==='library')renderHistory();
-}
-function setMode(value,button){
- mode=value;
- document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- document.getElementById('file').required=value==='image-image'||value==='image-video';
- document.getElementById('status').textContent='Mode sélectionné : '+button.textContent;
-}
-function previewFile(event){
- const file=event.target.files[0];
- if(!file)return;
- const reader=new FileReader();
- reader.onload=e=>{
-  const img=document.getElementById('preview');
-  img.src=e.target.result;
-  img.style.display='block';
- };
- reader.readAsDataURL(file);
-}
-function generate(){
- const prompt=document.getElementById('prompt').value.trim();
- const file=document.getElementById('file').files[0];
- if(!prompt){alert('Écris un prompt avant de continuer.');return;}
- if((mode==='image-image'||mode==='image-video')&&!file){
-  alert('Importe une image pour ce mode.');return;
+<script>
+const API = "https://aichat-core.alalihugo105.workers.dev";
+
+async function generateImage(){
+ const prompt=document.getElementById("prompt").value.trim();
+ const button=document.getElementById("generate");
+ const status=document.getElementById("status");
+ const result=document.getElementById("result");
+
+ if(!prompt){
+  status.textContent="Écris une description avant de commencer.";
+  return;
  }
- document.getElementById('status').textContent=
- 'Ton projet est prêt, mais le moteur IA de génération d’images et de vidéos n’est pas encore connecté. Aucune génération réelle n’a été lancée.';
-}
-function renderHistory(){
- const box=document.getElementById('history');
- box.innerHTML=history.length?history.map(x=>'<div class="history-item"><b>'+escapeHTML(x.mode)+'</b><p>'+escapeHTML(x.prompt)+'</p></div>').join(''):'Aucune création pour le moment.';
-}
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-async function sendMessage(){
- const input=document.getElementById('chatInput');
- const text=input.value.trim();
- if(!text)return;
- const box=document.getElementById('messages');
- box.innerHTML+='<div class="message user">'+escapeHTML(text)+'</div>';
- input.value='';
+
+ button.disabled=true;
+ button.textContent="Création en cours...";
+ status.textContent="AIchat prépare ton image...";
+ result.style.display="none";
+
  try{
-  const response=await fetch('https://aichat-core.alalihugo105.workers.dev',{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({message:text})
+  const response=await fetch(API+"/generate-image",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({prompt:prompt})
   });
+
   const data=await response.json();
-  box.innerHTML+='<div class="message">'+escapeHTML(data.reply||data.error||'Réponse indisponible.')+'</div>';
- }catch(e){
-  box.innerHTML+='<div class="message">Impossible de contacter le serveur.</div>';
+
+  if(!response.ok){
+   throw new Error(data.error||"Erreur du moteur IA.");
+  }
+
+  if(!data.image){
+   throw new Error("Aucune image reçue du serveur.");
+  }
+
+  result.src="data:image/png;base64,"+data.image;
+  result.style.display="block";
+  status.textContent="Image générée avec succès !";
+
+ }catch(error){
+  status.textContent="Erreur : "+error.message;
+ }finally{
+  button.disabled=false;
+  button.textContent="Générer mon image";
  }
- box.scrollTop=box.scrollHeight;
 }
-renderHistory();
 </script>
 </body>
 </html>
